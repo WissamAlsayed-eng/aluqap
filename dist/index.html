@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL-AQAB SC | المنصة الرسمية لنادي العقاب الرياضي</title>
+  <script type="module" crossorigin src="./assets/index-6X98o8Rj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bgg77Swj.css">
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="top-header">
+    <div class="brand-identity">
+      <div class="crest-monogram" aria-label="شعار AQ">AQ</div>
+      <div>
+        <div class="brand-title-row">
+          <h1>AL-AQAB SC</h1>
+          <span class="club-tag">نادي العقاب الرياضي</span>
+        </div>
+        <p class="brand-sub">منصة إدارة الفريق، البطاقات، التشكيلة الحرة، والحجوزات</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <span id="cloud-status" class="cloud-pill">متصل سحابياً • al-aqab-sc</span>
+      <button id="admin-btn" type="button" class="btn-outline">دخول المدير</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="أقسام المنصة">
+    <button class="nav-link active" data-tab="overview-tab">الرئيسية</button>
+    <button class="nav-link" data-tab="players-tab">اللاعبون والبطاقات</button>
+    <button class="nav-link" data-tab="lineup-tab">التشكيلة الحرة</button>
+    <button class="nav-link" data-tab="bookings-tab">الحجوزات والحضور</button>
+    <button class="nav-link" data-tab="matches-tab">المباريات والنتائج</button>
+    <button class="nav-link" data-tab="news-tab">الأخبار والبطولات</button>
+    <button class="nav-link" data-tab="settings-tab">إعدادات النادي</button>
+  </nav>
+
+  <main class="page-shell">
+    <!-- الرئيسية -->
+    <section id="overview-tab" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-content-row">
+          <div class="hero-monogram" aria-hidden="true">AQ</div>
+          <div>
+            <span class="hero-kicker">موسم 2026 • نادي العقاب الرياضي</span>
+            <h2 id="hero-club-name">مرحباً بكم في منصة AL-AQAB SC</h2>
+            <p id="hero-club-motto">عزيمة، انضباط، وتكامل داخل الملعب وخارجه — متابعة لحظية للاعبين والتشكيلة والحجوزات.</p>
+          </div>
+        </div>
+        <div class="hero-cta-group">
+          <button type="button" class="btn-primary" data-jump-tab="bookings-tab">تأكيد الحضور للحجز</button>
+          <button type="button" class="btn-outline" data-jump-tab="lineup-tab">فتح التشكيلة الحرة</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">إجمالي اللاعبين</span>
+          <strong id="kpi-players-count" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">لاعبون في التشكيلة الحرة</span>
+          <strong id="kpi-lineup-count" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">الحجوزات المسجلة</span>
+          <strong id="kpi-bookings-count" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">المباريات المجدولة</span>
+          <strong id="kpi-matches-count" class="kpi-value">0</strong>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="surface-box">
+          <div class="box-head">
+            <h3>أحدث حجز وتأكيد الحضور</h3>
+            <button type="button" class="link-btn" data-jump-tab="bookings-tab">إدارة الحجوزات</button>
+          </div>
+          <div id="overview-latest-booking" class="muted-box">لا توجد حجوزات بعد.</div>
+        </div>
+
+        <div class="surface-box">
+          <div class="box-head">
+            <h3>أحدث أخبار النادي</h3>
+            <button type="button" class="link-btn" data-jump-tab="news-tab">كل الأخبار</button>
+          </div>
+          <div id="overview-latest-news" class="muted-box">لا توجد أخبار منشورة بعد.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- اللاعبون والبطاقات -->
+    <section id="players-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>اللاعبون والبطاقات</h2>
+            <p class="box-sub">إضافة اللاعبين، رفع صورهم مباشرة من الجهاز (مع ضغط تلقائي مجاني)، وتعديل بطاقاتهم.</p>
+          </div>
+        </div>
+
+        <form id="player-form" class="styled-form">
+          <div class="form-grid-4">
+            <div class="field">
+              <label for="player-name">اسم اللاعب</label>
+              <input type="text" id="player-name" placeholder="مثال: سامر العقابي" required />
+            </div>
+            <div class="field">
+              <label for="player-number">رقم القميص</label>
+              <input type="number" id="player-number" placeholder="10" min="1" max="99" required />
+            </div>
+            <div class="field">
+              <label for="player-position">المركز الأساسي</label>
+              <input type="text" id="player-position" placeholder="ST / CM / CB / GK" required />
+            </div>
+            <div class="field">
+              <label for="player-rating">التقييم (OVR)</label>
+              <input type="number" id="player-rating" placeholder="85" min="40" max="99" value="82" required />
+            </div>
+          </div>
+
+          <div class="form-grid-4 stats-grid">
+            <div class="field"><label for="player-pac">السرعة / الرتم (PAC)</label><input type="number" id="player-pac" min="40" max="99" value="82" required /></div>
+            <div class="field"><label for="player-sho">التسديد (SHO)</label><input type="number" id="player-sho" min="40" max="99" value="80" required /></div>
+            <div class="field"><label for="player-pas">التمرير (PAS)</label><input type="number" id="player-pas" min="40" max="99" value="80" required /></div>
+            <div class="field"><label for="player-dri">المهارة (DRI)</label><input type="number" id="player-dri" min="40" max="99" value="82" required /></div>
+            <div class="field"><label for="player-def">الدفاع (DEF)</label><input type="number" id="player-def" min="40" max="99" value="72" required /></div>
+            <div class="field"><label for="player-phy">البدنية (PHY)</label><input type="number" id="player-phy" min="40" max="99" value="78" required /></div>
+          </div>
+
+          <div class="form-grid-4 physical-grid">
+            <div class="field">
+              <label for="player-age">العمر (سنة)</label>
+              <input type="number" id="player-age" placeholder="25" min="10" max="60" value="25" required />
+            </div>
+            <div class="field">
+              <label for="player-height">الطول (سم)</label>
+              <input type="number" id="player-height" placeholder="180" min="100" max="230" value="180" required />
+            </div>
+            <div class="field">
+              <label for="player-weight">الوزن (كجم)</label>
+              <input type="number" id="player-weight" placeholder="75" min="35" max="150" value="75" required />
+            </div>
+            <div class="field">
+              <label for="player-foot">القدم المفضلة / ملاحظة</label>
+              <input type="text" id="player-foot" placeholder="يمنى • جناح/مهاجم أو قائد" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="player-photo-file">رفع صورة اللاعب من الجهاز (اختياري)</label>
+              <input type="file" id="player-photo-file" accept="image/*" />
+            </div>
+          </div>
+
+          <div id="photo-preview-wrap" class="photo-preview-wrap" style="display:none;">
+            <img id="photo-preview-img" alt="معاينة صورة اللاعب" />
+            <div class="preview-meta">
+              <span>تم تجهيز الصورة وضغطها محلياً للحفظ المجاني في Firestore</span>
+              <button type="button" id="remove-photo-btn" class="btn-danger-sm">إزالة الصورة</button>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" id="save-player-btn" class="btn-primary">حفظ بيانات اللاعب</button>
+            <button type="button" id="cancel-player-edit-btn" class="btn-outline" style="display:none;">إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <div id="players-cards-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- التشكيلة الحرة -->
+    <section id="lineup-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>التشكيلة الحرة</h2>
+            <p class="box-sub">أضف أي عدد من اللاعبين (5، 6، 7، 11...)، اسحبهم لأي مكان على الملعب، وعدّل مركز كل لاعب بحرية.</p>
+          </div>
+          <div class="action-row">
+            <input type="text" id="lineup-title-input" class="compact-input" placeholder="اسم التشكيلة (مثال: تشكيلة ودية 7v7)" />
+            <button type="button" id="clear-lineup-btn" class="btn-outline">تفريغ الملعب</button>
+            <button type="button" id="save-lineup-btn" class="btn-primary">حفظ التشكيلة</button>
+          </div>
+        </div>
+
+        <div class="lineup-workspace">
+          <aside class="squad-sidebar">
+            <h3>قائمة اللاعبين</h3>
+            <p class="mini-hint">اسحب اللاعب إلى الملعب أو اضغط "+ إضافة"</p>
+            <div id="lineup-squad-list" class="squad-list"></div>
+          </aside>
+
+          <div id="free-pitch" class="free-pitch" aria-label="أرضية الملعب للتشكيلة الحرة">
+            <div class="pitch-half-line"></div>
+            <div class="pitch-center-ring"></div>
+            <div class="pitch-penalty-top"></div>
+            <div class="pitch-penalty-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الحجوزات وتأكيد الحضور -->
+    <section id="bookings-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>الحجوزات وتأكيد الحضور</h2>
+            <p class="box-sub">سجّل تفاصيل الحجز (الملعب، المكان، التاريخ والوقت) ليؤكد كل لاعب حضوره أو تردده أو اعتذاره.</p>
+          </div>
+        </div>
+
+        <form id="booking-form" class="styled-form">
+          <div class="form-grid-4">
+            <div class="field">
+              <label for="booking-stadium">اسم الملعب</label>
+              <input type="text" id="booking-stadium" placeholder="مثال: ملعب العقاب العشبي" required />
+            </div>
+            <div class="field">
+              <label for="booking-area">المكان / الحي</label>
+              <input type="text" id="booking-area" placeholder="مثال: حي المطار / المنطقة الشرقية" required />
+            </div>
+            <div class="field booking-date-field">
+              <label for="booking-date">التاريخ</label>
+              <input type="date" id="booking-date" required />
+              <div class="quick-date-actions" aria-label="اختصارات التاريخ">
+                <button type="button" class="quick-date-btn" data-offset="0">اليوم</button>
+                <button type="button" class="quick-date-btn" data-offset="1">غداً</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="booking-time">الوقت</label>
+              <input type="time" id="booking-time" required />
+            </div>
+            <div class="field">
+              <label for="booking-notes">ملاحظة الحجز (اختياري)</label>
+              <input type="text" id="booking-notes" placeholder="مثال: تمرين تكتيكي + تقسيمة" />
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">+ إضافة حجز جديد</button>
+          </div>
+        </form>
+
+        <div id="bookings-container" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- المباريات والنتائج -->
+    <section id="matches-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>المباريات والنتائج</h2>
+            <p class="box-sub">متابعة مباريات الفريق والنتائج المسجلة في قاعدة البيانات.</p>
+          </div>
+        </div>
+
+        <form id="match-form" class="styled-form">
+          <div class="form-grid-4">
+            <div class="field">
+              <label for="match-opponent">اسم الخصم</label>
+              <input type="text" id="match-opponent" placeholder="مثال: فريق النسور" required />
+            </div>
+            <div class="field">
+              <label for="match-date">تاريخ المباراة</label>
+              <input type="date" id="match-date" required />
+            </div>
+            <div class="field">
+              <label for="match-score">النتيجة (لنا - لهم)</label>
+              <input type="text" id="match-score" placeholder="مثال: 3 - 1 أو لم تلعب" />
+            </div>
+            <div class="field">
+              <label for="match-status">الحالة</label>
+              <input type="text" id="match-status" placeholder="قادمة / منتهية / ودية" value="قادمة" />
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">حفظ المباراة</button>
+          </div>
+        </form>
+
+        <div id="matches-list" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- الأخبار والبطولات -->
+    <section id="news-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>الأخبار والبطولات</h2>
+            <p class="box-sub">إعلانات النادي والبطولات والتنبيهات المهمة للاعبين.</p>
+          </div>
+        </div>
+
+        <form id="news-form" class="styled-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="news-title">عنوان الخبر أو البطولة</label>
+              <input type="text" id="news-title" placeholder="مثال: انطلاق بطولة العقاب الودية" required />
+            </div>
+            <div class="field">
+              <label for="news-tag">التصنيف</label>
+              <input type="text" id="news-tag" placeholder="بطولة / إعلان / تدريبات" value="إعلان" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="news-body">تفاصيل الخبر</label>
+            <input type="text" id="news-body" placeholder="اكتب التفاصيل المختصرة هنا..." required />
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">نشر الخبر</button>
+          </div>
+        </form>
+
+        <div id="news-list" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- إعدادات النادي -->
+    <section id="settings-tab" class="tab-panel">
+      <div class="surface-box">
+        <div class="box-head">
+          <div>
+            <h2>إعدادات النادي</h2>
+            <p class="box-sub">تخصيص اسم النادي والشعار النصي.</p>
+          </div>
+        </div>
+
+        <form id="settings-form" class="styled-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="club-name-input">اسم النادي الظاهر</label>
+              <input type="text" id="club-name-input" value="AL-AQAB SC" required />
+            </div>
+            <div class="field">
+              <label for="club-motto-input">شعار / رسالة النادي</label>
+              <input type="text" id="club-motto-input" value="عزيمة، انضباط، وتكامل داخل الملعب وخارجه." required />
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-primary">حفظ الإعدادات</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
